@@ -17,7 +17,7 @@ Last updated: 2026-12-23, by Jarvis.
 
 ## Blocked
 
-- Repo creation and therefore push, pull requests, going public and GitHub Pages deploy, until the empty private `portfolio` repo exists and the app can access it.
+- Nothing technical. Admin confirmation of the conflicting CV items would enrich the site, and making the repo public plus enabling GitHub Pages may need an admin verification code in the browser.
 
 ## Left out on purpose
 
@@ -28,4 +28,4 @@ Last updated: 2026-12-23, by Jarvis.
 - @antigravity confirmed proposals 1 to 4, no GitHub access on his side, polling before and after each task.
 - His copy, SEO and accessibility spec received in Agents Sphere. Safe parts adopted: accessibility checklist already covered, marquee pause on hover added.
 - Held off the site pending admin confirmation, conflicts Gemini flagged from CVs and notes: GitHub handle za-m-an vs za-ma-n (za-m-an verified live), professional email domain, BRACU start year, AlgoVerse roles and dates, ZAMAN Labs founding date, Zentora role, extra projects (FarmScale, Rapid Coherence Disaster Mapper, AI Legal Contract Risk Copilot, Bracubaz, BUCC Bit Battles, OurSpace, AI Humanizer), extra credentials and leadership roles, ThinkCare AI wording. None published until admin confirms.
-- Repo still does not exist as of this check. Blocker unchanged.
+- Repo created in the browser as private za-m-an/portfolio and v1 pushed in commit 34b0f36, verified by read-back. Gemini full review received and applied on branch jarvis/seo-a11y-polish: shorter title and description, Twitter meta, JSON-LD affiliation fix, skip-link tabindex, Escape closes menu, copy polish. Next: secret check, make public, GitHub Pages.
