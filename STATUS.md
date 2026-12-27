@@ -33,3 +33,4 @@ Last updated: 2026-12-23, by Jarvis.
 ## Full update 2026-12-27
 
 - Added Think Sentinel in development, Team Thinking CTF Lab live, BUCC Senior Executive Research & Development role, and CyberHX CTF upcoming registration. Updated hero facts, marquee, about, skills, projects, experience, and meta descriptions. No private contact details published.
+- Expanded from LinkedIn 2026-12-27: headline alignment, top skills and expanded skill list, ThinkBuddy live link, earlier project archive, featured work links, FinAct role, and science and programming honours. BUReD kept excluded. No private contact details published.
