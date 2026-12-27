@@ -1,0 +1,100 @@
+{
+ "hero0": {
+  "file": "hero0.svg",
+  "w": 24,
+  "d": 24,
+  "slices": 38,
+  "bytes": 28567
+ },
+ "hero1": {
+  "file": "hero1.svg",
+  "w": 24,
+  "d": 24,
+  "slices": 38,
+  "bytes": 28013
+ },
+ "hero2": {
+  "file": "hero2.svg",
+  "w": 24,
+  "d": 24,
+  "slices": 38,
+  "bytes": 28383
+ },
+ "hero3": {
+  "file": "hero3.svg",
+  "w": 24,
+  "d": 24,
+  "slices": 38,
+  "bytes": 28013
+ },
+ "laptop": {
+  "file": "laptop.svg",
+  "w": 30,
+  "d": 24,
+  "slices": 20,
+  "bytes": 13848
+ },
+ "shield": {
+  "file": "shield.svg",
+  "w": 26,
+  "d": 14,
+  "slices": 34,
+  "bytes": 34824
+ },
+ "book": {
+  "file": "book.svg",
+  "w": 28,
+  "d": 22,
+  "slices": 14,
+  "bytes": 37605
+ },
+ "orb": {
+  "file": "orb.svg",
+  "w": 22,
+  "d": 22,
+  "slices": 24,
+  "bytes": 17676
+ },
+ "orbGold": {
+  "file": "orbGold.svg",
+  "w": 22,
+  "d": 22,
+  "slices": 24,
+  "bytes": 15608
+ },
+ "orbPurple": {
+  "file": "orbPurple.svg",
+  "w": 22,
+  "d": 22,
+  "slices": 24,
+  "bytes": 17676
+ },
+ "tower": {
+  "file": "tower.svg",
+  "w": 26,
+  "d": 26,
+  "slices": 46,
+  "bytes": 131726
+ },
+ "tree": {
+  "file": "tree.svg",
+  "w": 26,
+  "d": 26,
+  "slices": 36,
+  "bytes": 38603
+ },
+ "cap": {
+  "file": "cap.svg",
+  "w": 30,
+  "d": 30,
+  "slices": 16,
+  "bytes": 11258
+ },
+ "pillar": {
+  "file": "pillar.svg",
+  "w": 24,
+  "d": 24,
+  "slices": 40,
+  "bytes": 45823
+ }
+}
