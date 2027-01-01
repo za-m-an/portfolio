@@ -1,51 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software Stack Visualizer</title><meta name="description" content="Interactive visualization of hardware, system software and application software."><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#07111f;color:#eaf2ff}header{padding:42px 6vw 18px;text-align:center;background:radial-gradient(700px 300px at 50% 0,#164e7a55,transparent)}h1{font-size:clamp(34px,6vw,68px);margin:0;letter-spacing:-.04em}h1 span{color:#38d6c4}.sub{color:#a9bdd6;max-width:780px;margin:14px auto;line-height:1.6}.wrap{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
-.stack{position:relative;padding:18px;background:#0c1a2e;border:1px solid #1e3a5c;border-radius:24px;box-shadow:0 24px 70px #0008}.layer{cursor:pointer;border-radius:18px;padding:18px;margin:12px 0;border:2px solid transparent;transition:.25s;position:relative;overflow:hidden}.layer:hover,.layer.active{transform:translateY(-2px);border-color:#fff8;filter:brightness(1.12)}.layer h2{margin:0 0 6px;font-size:24px}.layer p{margin:0;color:#e8f2ffcc;line-height:1.45}.tag{float:right;background:#0005;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}.user{background:linear-gradient(135deg,#7c3aed,#db2777)}.app{background:linear-gradient(135deg,#0891b2,#2563eb)}.sys{background:linear-gradient(135deg,#059669,#65a30d)}.hard{background:linear-gradient(135deg,#b45309,#dc2626);background-image:linear-gradient(135deg,#92400e,#991b1b),repeating-linear-gradient(90deg,#fff2 0 2px,transparent 2px 34px)}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{background:#ffffff24;border:1px solid #ffffff33;padding:6px 10px;border-radius:99px;font-size:13px}
-.arrow{text-align:center;color:#7dd3fc;font-weight:800;font-size:13px;letter-spacing:.08em}.arrow b{display:block;font-size:22px;line-height:1}
-.panel{background:#0c1a2e;border:1px solid #1e3a5c;border-radius:24px;padding:22px}.panel h2{margin-top:0}.panel li{margin:9px 0;color:#c7d7ec;line-height:1.45}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;background:#38d6c4;color:#04201c}button:hover{filter:brightness(1.1)}#story{background:#071426;border:1px solid #24466d;border-radius:16px;padding:16px;min-height:150px;line-height:1.65;color:#dbeafe}.step{opacity:.25;transition:.3s}.step.on{opacity:1;color:#fff}.pulse{animation:pulse .7s}@keyframes pulse{50%{box-shadow:0 0 0 8px #38d6c455,0 0 42px #38d6c4}}
-.divs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}@media(max-width:850px){.divs{grid-template-columns:1fr}}.card{background:#0c1a2e;border:1px solid #1e3a5c;border-radius:22px;padding:22px}.card h2{margin-top:0}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #1c3555}.row span{color:#a9bdd6;text-align:right}.linkbox{margin-top:22px;text-align:center;background:linear-gradient(135deg,#12365e,#123f3a);border-radius:22px;padding:26px;line-height:1.7}.linkbox strong{color:#7ef0df}footer{text-align:center;color:#8299b5;padding:28px}
-</style></head><body>
-<header><div style="font-size:42px">🧠 ⚙️ 💻</div><h1>The Software <span>Stack</span></h1><p class="sub">Hardware is the core. System software sits over it and controls the machine. Application software sits on top and helps people do real work. Click any layer, then run a journey.</p></header>
-<main class="wrap"><section class="grid">
-<div class="stack" aria-label="Software stack diagram">
-<div class="layer user" data-k="user"><span class="tag">YOU</span><h2>👩‍🎓 User</h2><p>Clicks, types, speaks, touches and sees the result.</p></div>
-<div class="arrow">request travels down <b>↓</b></div>
-<div class="layer app active" data-k="app"><span class="tag">TOP LAYER</span><h2>📱 Application Software</h2><p>Programs made for a human task: write, learn, browse, play, calculate, communicate.</p><div class="chips"><span class="chip">Word processor</span><span class="chip">Browser</span><span class="chip">Spreadsheet</span><span class="chip">Game</span><span class="chip">Video editor</span><span class="chip">School app</span></div></div>
-<div class="arrow">API + system calls <b>⇅</b></div>
-<div class="layer sys" data-k="sys"><span class="tag">MIDDLE LAYER</span><h2>⚙️ System Software</h2><p>The manager and translator. It controls hardware and gives applications safe services.</p><div class="chips"><span class="chip">Operating system</span><span class="chip">Device drivers</span><span class="chip">Firmware</span><span class="chip">Utilities</span><span class="chip">Compiler</span><span class="chip">Loader</span></div></div>
-<div class="arrow">instructions + electrical signals <b>⇅</b></div>
-<div class="layer hard" data-k="hard"><span class="tag">CORE</span><h2>🔌 Hardware</h2><p>The physical machine. It stores, processes, displays and moves data.</p><div class="chips"><span class="chip">CPU</span><span class="chip">RAM</span><span class="chip">SSD</span><span class="chip">GPU</span><span class="chip">Keyboard</span><span class="chip">Screen</span><span class="chip">Printer</span></div></div>
-<div class="arrow"><b>↑</b> result travels back up</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Stack Visualizer</title>
+<style type="text/css">
+body{margin:0;padding:0;background:#07111f;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:1.45}
+.wrap{width:92%;max-width:1500px;margin:0 auto;padding:36px 0 50px 0}
+h1{font-size:64px;line-height:1.1;margin:0 0 16px 0;text-align:center}
+h1 span{color:#38d6c4}
+.sub{text-align:center;color:#c7d7ec;font-size:30px;max-width:1100px;margin:0 auto 30px auto}
+.nav{text-align:center;margin:24px 0}
+.nav a{display:inline-block;background:#38d6c4;color:#04201c;font-weight:bold;text-decoration:none;padding:18px 26px;margin:8px;border-radius:12px;font-size:28px}
+.nav a:focus,.nav a:hover{background:#ffffff;outline:6px solid #ffcc00}
+.layer{border-radius:20px;padding:28px 34px;margin:14px 0;border:4px solid #ffffff}
+.layer h2{font-size:44px;margin:0 0 10px 0}
+.layer p{margin:0;font-size:29px}
+.tag{float:right;background:#000000;color:#ffffff;padding:8px 16px;border-radius:20px;font-size:22px;font-weight:bold}
+.user{background:#7c3aed}.app{background:#2563eb}.sys{background:#059669}.hard{background:#991b1b}
+.chips{margin-top:16px}
+.chip{display:inline-block;background:#ffffff;color:#111111;padding:8px 16px;margin:6px;border-radius:20px;font-size:24px;font-weight:bold}
+.arrow{text-align:center;color:#7dd3fc;font-weight:bold;font-size:26px;margin:8px 0}
+.box{background:#0c1a2e;border:2px solid #35597f;border-radius:20px;padding:30px 36px;margin:28px 0}
+.box h2{font-size:42px;margin:0 0 18px 0;color:#7ef0df}
+.box li{margin:12px 0;color:#eaf2ff}
+table{width:100%;border-collapse:collapse;font-size:27px}
+td{padding:14px 10px;border-bottom:1px solid #35597f;vertical-align:top}
+td.r{text-align:right;color:#c7d7ec}
+.journey{background:#102a47;border-left:10px solid #38d6c4;padding:22px 28px;margin:18px 0;border-radius:12px}
+.journey b{color:#ffcc00}
+.footer{text-align:center;color:#a9bdd6;font-size:24px;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The Software <span>Stack</span></h1>
+<p class="sub">Hardware is the core. System software sits over it and controls the machine. Application software sits on top and helps people do real work.</p>
+<div class="nav">
+<a href="#stack">Stack</a><a href="#app-div">App Types</a><a href="#sys-div">System Types</a><a href="#journeys">Journeys</a><a href="#link">Hardware Link</a>
 </div>
-<aside class="panel"><h2 id="title">Application Software</h2><div id="detail"></div>
-<h3>▶ Run a real journey</h3><div class="flow"><button onclick="run('music')">🎵 Play music</button><button onclick="run('save')">💾 Save a file</button><button onclick="run('print')">🖨️ Print homework</button><button onclick="run('web')">🌐 Open a website</button></div>
-<div id="story">Choose a journey. Watch the request travel from you, through the app and system software, into the hardware, then back as a result.</div>
-</aside></section>
 
-<section class="divs">
-<div class="card"><h2>📱 Divisions of Application Software</h2>
-<div class="row"><b>General purpose</b><span>Browser, word processor, spreadsheet</span></div>
-<div class="row"><b>Special purpose</b><span>School management, hospital, billing</span></div>
-<div class="row"><b>Productivity</b><span>Docs, slides, notes, calendar</span></div>
-<div class="row"><b>Creative</b><span>Photo, video, music, design</span></div>
-<div class="row"><b>Communication</b><span>Email, chat, video call</span></div>
-<div class="row"><b>Education</b><span>Learning apps, simulations, quizzes</span></div>
-<div class="row"><b>Entertainment</b><span>Games, streaming, media players</span></div></div>
-<div class="card"><h2>⚙️ Divisions of System Software</h2>
-<div class="row"><b>Operating system</b><span>Windows, Linux, macOS, Android</span></div>
-<div class="row"><b>Device drivers</b><span>Printer, graphics, sound, Wi-Fi</span></div>
-<div class="row"><b>Firmware</b><span>BIOS / UEFI startup software</span></div>
-<div class="row"><b>Language translators</b><span>Compiler, interpreter, assembler</span></div>
-<div class="row"><b>Utilities</b><span>Antivirus, backup, disk cleanup</span></div>
-<div class="row"><b>Loaders and linkers</b><span>Prepare programs to run in RAM</span></div>
-<div class="row"><b>System libraries</b><span>Shared services apps can call</span></div></div>
-</section>
-<section class="linkbox"><h2>How hardware and software link</h2><p><strong>Software gives instructions.</strong> The operating system checks permission, schedules the CPU, allocates RAM and talks through drivers. <strong>Hardware executes</strong> with electrical signals, then sends data back through the same path. No hardware means software has nowhere to run. No software means hardware has nothing useful to do.</p><p>👩‍🎓 User → 📱 App → ⚙️ System software → 🔌 Hardware → ⚙️ → 📱 → 👩‍🎓 Result</p></section>
-</main><footer>Made for students • Click, explore, explain it back in your own words.</footer>
-<script>
-const D={user:['User','<ul><li>Gives input with keyboard, mouse, touch or voice.</li><li>Receives output as text, image, sound or movement.</li><li>Usually never talks directly to hardware.</li></ul>'],app:['Application Software','<ul><li>Built for one human purpose.</li><li>Examples: browser, game, spreadsheet, school app.</li><li>Asks the operating system for files, screen, sound and network.</li><li>If it crashes, the whole computer usually keeps running.</li></ul>'],sys:['System Software','<ul><li>Operating system manages CPU, RAM, files, users and security.</li><li>Drivers translate OS commands for each device.</li><li>Firmware starts the machine before the OS loads.</li><li>Utilities protect, repair and maintain the system.</li></ul>'],hard:['Hardware Core','<ul><li>CPU executes instructions.</li><li>RAM holds work in progress.</li><li>SSD stores files permanently.</li><li>GPU draws images, screen shows them, speakers play sound.</li></ul>']};
-function show(k){document.querySelectorAll('.layer').forEach(x=>x.classList.toggle('active',x.dataset.k===k));title.textContent=D[k][0];detail.innerHTML=D[k][1]}
-document.querySelectorAll('.layer').forEach(x=>x.onclick=()=>show(x.dataset.k));show('app');
-const J={music:['You press Play in the music app.','The app asks the OS to open the song file and use the speaker.','The OS loads data into RAM, schedules the CPU and calls the sound driver.','CPU decodes audio, SSD supplies data, speaker vibrates. Music reaches you.'],save:['You press Save in your document app.','The app sends the document data to the OS file service.','The OS checks permission, chooses a location and calls the storage driver.','The SSD writes electrical states that keep your file after shutdown.'],print:['You press Print in the homework app.','The app sends pages to the OS print service.','The OS queues the job and the printer driver translates it.','The printer hardware puts ink or toner on paper.'],web:['You type a website address in the browser.','The browser asks the OS for a network connection.','The OS and Wi-Fi driver send packets and protect the connection.','Network hardware carries signals out, replies return, GPU and screen draw the page.']};
-let timer;function run(k){clearInterval(timer);const s=J[k];story.innerHTML=s.map((x,i)=>`<div class="step" id="s${i}">${['👩‍🎓','📱','⚙️','🔌'][i]} ${x}</div>`).join('');let i=0;const keys=['user','app','sys','hard'];function tick(){document.querySelectorAll('.step').forEach((e,j)=>e.classList.toggle('on',j<=i));show(keys[i]);const el=document.querySelector(`[data-k="${keys[i]}"]`);el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');i++;if(i>3)clearInterval(timer)}tick();timer=setInterval(tick,1100)}
-</script></body></html>
+<div id="stack">
+<div class="layer user"><span class="tag">YOU</span><h2>User</h2><p>Clicks, types, speaks, touches and sees the result.</p></div>
+<div class="arrow">Request travels down &#8595;</div>
+<div class="layer app"><span class="tag">TOP LAYER</span><h2>Application Software</h2><p>Programs made for a human task: write, learn, browse, play, calculate, communicate.</p><div class="chips"><span class="chip">Word processor</span><span class="chip">Browser</span><span class="chip">Spreadsheet</span><span class="chip">Game</span><span class="chip">Video editor</span><span class="chip">School app</span></div></div>
+<div class="arrow">API + system calls &#8597;&#8599;</div>
+<div class="layer sys"><span class="tag">MIDDLE LAYER</span><h2>System Software</h2><p>The manager and translator. It controls hardware and gives applications safe services.</p><div class="chips"><span class="chip">Operating system</span><span class="chip">Device drivers</span><span class="chip">Firmware</span><span class="chip">Utilities</span><span class="chip">Compiler</span><span class="chip">Loader</span></div></div>
+<div class="arrow">Instructions + electrical signals &#8597;&#8599;</div>
+<div class="layer hard"><span class="tag">CORE</span><h2>Hardware</h2><p>The physical machine. It stores, processes, displays and moves data.</p><div class="chips"><span class="chip">CPU</span><span class="chip">RAM</span><span class="chip">SSD</span><span class="chip">GPU</span><span class="chip">Keyboard</span><span class="chip">Screen</span><span class="chip">Printer</span></div></div>
+<div class="arrow">&#8593; Result travels back up</div>
+</div>
+
+<div class="box"><h2>What each layer does</h2><ul>
+<li><b>User:</b> gives input and receives output. Usually never talks directly to hardware.</li>
+<li><b>Application software:</b> built for one human purpose. Asks the operating system for files, screen, sound and network.</li>
+<li><b>System software:</b> operating system manages CPU, RAM, files, users and security. Drivers translate commands for each device.</li>
+<li><b>Hardware:</b> CPU executes instructions, RAM holds work in progress, SSD stores files, GPU and screen show images.</li>
+</ul></div>
+
+<div class="box" id="app-div"><h2>Divisions of Application Software</h2><table>
+<tr><td><b>General purpose</b></td><td class="r">Browser, word processor, spreadsheet</td></tr>
+<tr><td><b>Special purpose</b></td><td class="r">School management, hospital, billing</td></tr>
+<tr><td><b>Productivity</b></td><td class="r">Docs, slides, notes, calendar</td></tr>
+<tr><td><b>Creative</b></td><td class="r">Photo, video, music, design</td></tr>
+<tr><td><b>Communication</b></td><td class="r">Email, chat, video call</td></tr>
+<tr><td><b>Education</b></td><td class="r">Learning apps, simulations, quizzes</td></tr>
+<tr><td><b>Entertainment</b></td><td class="r">Games, streaming, media players</td></tr>
+</table></div>
+
+<div class="box" id="sys-div"><h2>Divisions of System Software</h2><table>
+<tr><td><b>Operating system</b></td><td class="r">Windows, Linux, macOS, Android</td></tr>
+<tr><td><b>Device drivers</b></td><td class="r">Printer, graphics, sound, Wi-Fi</td></tr>
+<tr><td><b>Firmware</b></td><td class="r">BIOS / UEFI startup software</td></tr>
+<tr><td><b>Language translators</b></td><td class="r">Compiler, interpreter, assembler</td></tr>
+<tr><td><b>Utilities</b></td><td class="r">Antivirus, backup, disk cleanup</td></tr>
+<tr><td><b>Loaders and linkers</b></td><td class="r">Prepare programs to run in RAM</td></tr>
+<tr><td><b>System libraries</b></td><td class="r">Shared services apps can call</td></tr>
+</table></div>
+
+<div class="box" id="journeys"><h2>Real journeys</h2>
+<div class="journey"><b>Play music:</b> You press Play. The app asks the OS for the song and speaker. The OS loads RAM and calls the sound driver. CPU decodes audio, SSD supplies data, speaker plays music.</div>
+<div class="journey"><b>Save a file:</b> You press Save. The app sends data to the OS. The OS checks permission and calls the storage driver. The SSD writes your file permanently.</div>
+<div class="journey"><b>Print homework:</b> You press Print. The app sends pages to the OS. The printer driver translates them. Printer hardware puts ink on paper.</div>
+<div class="journey"><b>Open a website:</b> You type an address. The browser asks the OS for network. Wi-Fi hardware carries signals. Replies return and the screen draws the page.</div>
+</div>
+
+<div class="box" id="link"><h2>How hardware and software link</h2>
+<p><b>Software gives instructions.</b> The operating system checks permission, schedules the CPU, allocates RAM and talks through drivers. <b>Hardware executes</b> with electrical signals, then sends data back through the same path.</p>
+<p>No hardware means software has nowhere to run. No software means hardware has nothing useful to do.</p>
+<p><b>User &#8594; App &#8594; System software &#8594; Hardware &#8594; System software &#8594; App &#8594; Result</b></p>
+</div>
+
+<div class="footer">Made for students. Read, explore, explain it back in your own words.</div>
+</div>
+</body>
+</html>
